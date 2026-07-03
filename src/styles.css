@@ -1,0 +1,123 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Forest & Copper palette
+     cream #E3DCD2 · copper #CC8B65 · deep green #013328 · near-black #100C0D */
+  --background: #F5F1EA;
+  --foreground: #100C0D;
+
+  --ink: #100C0D;
+  --cream: #E3DCD2;
+  --gold: #CC8B65;
+  --gold-soft: #E9C7AF;
+  --forest: #013328;
+
+  --card: #FFFFFF;
+  --card-foreground: #100C0D;
+  --popover: #FFFFFF;
+  --popover-foreground: #100C0D;
+
+  --primary: #013328;
+  --primary-foreground: #E3DCD2;
+
+  --secondary: #EFE9DF;
+  --secondary-foreground: #100C0D;
+
+  --muted: #EFE9DF;
+  --muted-foreground: #5A5651;
+
+  --accent: #CC8B65;
+  --accent-foreground: #100C0D;
+
+  --destructive: #B4463A;
+  --destructive-foreground: #F5F1EA;
+
+  --border: #DED5C7;
+  --input: #DED5C7;
+  --ring: #CC8B65;
+
+  --sidebar: #F5F1EA;
+  --sidebar-foreground: #100C0D;
+  --sidebar-primary: #013328;
+  --sidebar-primary-foreground: #E3DCD2;
+  --sidebar-accent: #EFE9DF;
+  --sidebar-accent-foreground: #100C0D;
+  --sidebar-border: #DED5C7;
+  --sidebar-ring: #CC8B65;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility bg-noir {
+  background-color: var(--forest);
+  color: var(--cream);
+}
+
+@utility text-gold { color: var(--gold); }
+@utility bg-gold { background-color: var(--gold); color: var(--ink); }
+@utility border-gold { border-color: var(--gold); }
+@utility bg-forest { background-color: var(--forest); color: var(--cream); }
+@utility text-forest { color: var(--forest); }
+
+@utility gradient-noir {
+  background-image: linear-gradient(135deg, #013328 0%, #024a3a 100%);
+}
+
+@utility gradient-gold {
+  background-image: linear-gradient(135deg, #CC8B65 0%, #B87450 100%);
+}
+
